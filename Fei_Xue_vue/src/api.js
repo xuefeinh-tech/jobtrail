@@ -1,4 +1,6 @@
-const BASE_URL = (process.env.VUE_APP_API_URL || 'http://localhost:3000/api').replace(/\/$/, '');
+import { API_URL } from './config';
+
+const BASE_URL = API_URL.replace(/\/$/, '');
 
 async function request(path, options = {}) {
   const response = await fetch(BASE_URL + path, {
